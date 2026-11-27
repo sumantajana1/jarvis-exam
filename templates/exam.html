@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JARVIS Online Exam</title>
+<style>
+body{background:#071426;color:white;font-family:Arial;padding:15px}
+.box{max-width:550px;margin:auto;background:#142a45;padding:20px;border-radius:15px}
+label{display:block;background:#25415e;padding:14px;margin:10px 0;border-radius:8px}
+input{margin-right:8px}
+button{padding:14px;background:#00d9ff;border:0;border-radius:8px;width:100%;margin-top:15px;font-size:17px}
+#clock{color:#00ffb0;font-size:23px}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>📝 JARVIS EXAM</h2>
+<p id="clock">30:00</p>
+
+<form action="/submit" method="POST" id="exam">
+
+{% for q in questions %}
+<div style="margin-bottom:25px">
+<h3>{{ loop.index }}. {{ q.question }}</h3>
+
+{% for opt in q.options %}
+<label>
+<input type="radio" name="q{{ q.number }}" value="{{ loop.index0 }}">
+{{ ['A','B','C','D'][loop.index0] }}. {{ opt }}
+</label>
+{% endfor %}
+
+</div>
+{% endfor %}
+
+<button type="submit">Submit Exam</button>
+</form>
+</div>
+
+<script>
+let seconds=1800;
+const clock=document.getElementById("clock");
+const exam=document.getElementById("exam");
+
+const timer=setInterval(()=>{
+ seconds--;
+
+ clock.innerText=
+ Math.floor(seconds/60)+":"+
+ String(seconds%60).padStart(2,"0");
+
+ if(seconds<=0){
+ clearInterval(timer);
+ exam.requestSubmit();
+ }
+},1000);
+
+exam.addEventListener("submit",()=>{
+ clearInterval(timer);
+});
+</script>
+</body>
+</html>
+

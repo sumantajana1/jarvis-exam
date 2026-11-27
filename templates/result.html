@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exam Result</title>
+<style>
+body{background:#071426;color:white;text-align:center;font-family:Arial;padding:20px}
+.box{background:#142a45;padding:30px;border-radius:18px;max-width:400px;margin:50px auto}
+h1{color:#00eaff}
+h2{color:#00ffae;font-size:35px}
+a{color:#00eaff}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🏆 Exam Completed!</h1>
+<p>Student: {{ name }}</p>
+<h2>{{ score }} / {{ total }}</h2>
+<p>Percentage: {{ (score * 100 / total)|round|int }}%</p>
+<a href="/">Take Another Exam</a>
+</div>
+</body>
+</html>
+

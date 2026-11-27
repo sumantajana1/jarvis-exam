@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Login</title>
+<style>
+body{background:#071426;color:white;text-align:center;font-family:Arial;padding:20px}
+.box{background:#142a45;padding:25px;border-radius:15px;max-width:400px;margin:60px auto}
+input,button{width:100%;padding:14px;margin:10px 0;box-sizing:border-box;border:0;border-radius:8px}
+button{background:#00d9ff;font-weight:bold}
+h2{color:#00eaff}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>🔐 Admin Login</h2>
+<form method="POST">
+<input name="username" placeholder="Username" required>
+<input name="password" type="password" placeholder="Password" required>
+<button type="submit">Login</button>
+</form>
+<p>{{ error }}</p>
+</div>
+</body>
+</html>
+

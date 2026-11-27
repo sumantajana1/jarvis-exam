@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS EXAM PORTAL</title>
+<style>
+body{background:#071426;color:white;font-family:Arial;text-align:center;padding:20px}
+.box{max-width:420px;margin:50px auto;background:#142a45;padding:25px;border-radius:18px}
+input,select,button{width:100%;padding:14px;margin:10px 0;box-sizing:border-box;border:0;border-radius:9px;font-size:16px}
+button{background:#00d9ff;font-weight:bold}
+h1{color:#00eaff}
+a{color:#00eaff}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>📝 JARVIS EXAM PORTAL</h1>
+<p>Online MCQ Examination</p>
+<form action="/exam" method="POST">
+<input name="name" placeholder="তোমার নাম / Your Name" required maxlength="50">
+<select name="lang">
+<option value="bn">বাংলা</option>
+<option value="en">English</option>
+</select>
+<button type="submit">Start Exam</button>
+</form>
+<p><a href="/login">Admin Login</a></p>
+</div>
+</body>
+</html>
+

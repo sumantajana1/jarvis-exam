@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard</title>
+<style>
+body{background:#071426;color:white;font-family:Arial;padding:15px}
+.box{max-width:600px;margin:auto;background:#142a45;padding:20px;border-radius:15px}
+.item{background:#203b58;padding:14px;margin:10px 0;border-radius:8px}
+h1,h2{color:#00eaff}
+a{color:#00eaff}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>👑 Admin Dashboard</h1>
+<p>JARVIS EXAM PORTAL</p>
+<a href="/logout">Logout</a>
+
+<h2>Translation Cache</h2>
+<div class="item">
+Saved translations: {{ total_questions }}
+</div>
+
+<h2>Student Results</h2>
+<p>Total Exams: {{ results|length }}</p>
+
+{% for r in results %}
+<div class="item">
+<strong>{{ r.name }}</strong><br>
+Score: {{ r.score }} / {{ r.total }}
+</div>
+{% else %}
+<p>No exam results yet.</p>
+{% endfor %}
+
+</div>
+</body>
+</html>
+
